@@ -5,7 +5,7 @@
       <div class="container mx-auto px-4 flex justify-between items-center text-sm">
         <div class="flex items-center space-x-4">
           <img src="/imagenes/gobierno_mexico.png" alt="Gobierno de México" class="h-8">
-          <span>Instituto Mexicano del Seguro Social</span>
+          <span>Gobierno de Mexico</span>
         </div>
         <div class="flex items-center space-x-4">
           <a href="#" class="hover:text-red-200">Accesibilidad</a>
@@ -26,9 +26,9 @@
           </div>
         </div>
         <div class="flex items-center space-x-4">
-          <button class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+          <NuxtLink to="/login" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
             Iniciar Sesión
-          </button>
+          </NuxtLink>
           <div class="text-right">
             <div class="text-sm text-gray-600">Línea de la Vida</div>
             <div class="text-lg font-bold text-red-900">800 623 2323</div>
@@ -41,13 +41,10 @@
     <nav class="bg-red-800 text-white">
       <div class="container mx-auto px-4">
         <ul class="flex space-x-6 py-3">
-          <li><a href="#" class="hover:text-red-200 font-medium">Inicio</a></li>
-          <li><a href="#" class="hover:text-red-200 font-medium">Trámites</a></li>
-          <li><a href="#" class="hover:text-red-200 font-medium">Servicios</a></li>
-          <li><a href="#" class="hover:text-red-200 font-medium">Derechohabientes</a></li>
-          <li><a href="#" class="hover:text-red-200 font-medium">Empleadores</a></li>
-          <li><a href="#" class="hover:text-red-200 font-medium">Directorio</a></li>
-          <li><a href="#" class="hover:text-red-200 font-medium">Transparencia</a></li>
+          <li><NuxtLink to="/" class="hover:text-red-200 font-medium">Inicio</NuxtLink></li>
+          <li><NuxtLink to="/procedures" class="hover:text-red-200 font-medium">Trámites</NuxtLink></li>
+          <li><NuxtLink to="/hospitals" class="hover:text-red-200 font-medium">Directorio</NuxtLink></li>
+          <li><NuxtLink to="/transparency" class="hover:text-red-200 font-medium">Transparencia</NuxtLink></li>
         </ul>
       </div>
     </nav>

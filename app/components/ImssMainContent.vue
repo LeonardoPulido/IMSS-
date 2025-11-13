@@ -7,12 +7,12 @@
           <h2 class="text-4xl font-bold mb-4">Bienvenido al IMSS</h2>
           <p class="text-xl mb-8">Tu seguridad social al alcance de tu mano</p>
           <div class="flex flex-wrap justify-center gap-4">
-            <button class="bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+            <a href="https://www.imss.gob.mx/tramites/imss02008" target="_blank" class="bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">
               Consulta tu NSS
-            </button>
-            <button class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-red-600 transition">
-              Agenda tu cita
-            </button>
+            </a>
+            <NuxtLink to="/register" class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-red-600 transition inline-block">
+              Crear cuenta
+            </NuxtLink>
           </div>
         </div>
       </div>
@@ -32,7 +32,7 @@
             </div>
             <h4 class="text-xl font-semibold text-gray-800 mb-2">Trámites en Línea</h4>
             <p class="text-gray-600 mb-4">Realiza tus trámites de manera rápida y segura desde tu hogar.</p>
-            <a href="#" class="text-red-600 hover:text-red-800 font-medium">Saber más →</a>
+            <NuxtLink to="/procedures" class="text-red-600 hover:text-red-800 font-medium">Saber más →</NuxtLink>
           </div>
 
           <!-- Service Card 2 -->
@@ -44,7 +44,7 @@
             </div>
             <h4 class="text-xl font-semibold text-gray-800 mb-2">Citas Médicas</h4>
             <p class="text-gray-600 mb-4">Agenda tus consultas médicas y especialidades de forma fácil.</p>
-            <a href="#" class="text-green-600 hover:text-green-800 font-medium">Agendar cita →</a>
+            <button @click="showAppointmentModal = true" class="text-green-600 hover:text-green-800 font-medium bg-transparent border-none cursor-pointer">Agendar cita →</button>
           </div>
 
           <!-- Service Card 3 -->
@@ -56,7 +56,7 @@
             </div>
             <h4 class="text-xl font-semibold text-gray-800 mb-2">Estadísticas</h4>
             <p class="text-gray-600 mb-4">Información estadística sobre servicios y cobertura del IMSS.</p>
-            <a href="#" class="text-purple-600 hover:text-purple-800 font-medium">Ver estadísticas →</a>
+            <a href="https://www.imss.gob.mx/conoce-al-imss/informes-estadisticas" target="_blank" class="text-purple-600 hover:text-purple-800 font-medium">Ver estadísticas →</a>
           </div>
         </div>
       </div>
@@ -93,11 +93,36 @@
         </div>
       </div>
     </section>
+
+    <!-- Appointment Modal -->
+    <div v-if="showAppointmentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white p-6 rounded-lg shadow-lg max-w-md w-full">
+        <h3 class="text-lg font-semibold mb-4">Acceso Requerido</h3>
+        <p class="text-gray-700 mb-4">
+          Para agendar una cita médica, necesitas crear una cuenta o iniciar sesión en el IMSS.
+        </p>
+        <div class="flex gap-4">
+          <NuxtLink to="/register" class="bg-red-800 text-white px-4 py-2 rounded-lg hover:bg-red-900 transition">
+            Crear Cuenta
+          </NuxtLink>
+          <NuxtLink to="/login" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+            Iniciar Sesión
+          </NuxtLink>
+          <button @click="closeAppointmentModal" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
   </main>
 </template>
 
 <script setup>
-// Component logic here
+const showAppointmentModal = ref(false)
+
+const closeAppointmentModal = () => {
+  showAppointmentModal.value = false
+}
 </script>
 
 <style scoped>
