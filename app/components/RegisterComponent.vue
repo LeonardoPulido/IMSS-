@@ -16,6 +16,11 @@
         </div>
 
         <div v-if="selectedRole" class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2">Nombre</label>
+          <input v-model="name" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500" required>
+        </div>
+
+        <div v-if="selectedRole" class="mb-4">
           <label class="block text-gray-700 text-sm font-bold mb-2">Correo Electrónico</label>
           <input v-model="email" type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500" required>
         </div>
@@ -57,14 +62,29 @@
 
 <script setup>
 const selectedRole = ref('')
+const name = ref('')
 const email = ref('')
 const password = ref('')
 const showSuccessModal = ref(false)
 
-const handleRegister = () => {
-  if (selectedRole.value && email.value && password.value) {
-    // For now, just show success modal. In a real app, handle registration.
-    console.log(`Registering as: ${selectedRole.value}, Email: ${email.value}`)
+const config = useRuntimeConfig()
+
+const handleRegister = async () => {
+  if (selectedRole.value && name.value && email.value && password.value) {
+    const res = await $fetch(`${config.public.apiBase}/api/auth/register`, {
+      method: 'POST',
+      body: {
+        role: selectedRole.value,
+        name: name.value,
+        email: email.value,
+        password: password.value,
+      },
+    })
+
+    if (process.client) {
+      localStorage.setItem('auth_token', res.token)
+    }
+
     showSuccessModal.value = true
   }
 }
@@ -73,6 +93,7 @@ const closeModal = () => {
   showSuccessModal.value = false
   // Reset form
   selectedRole.value = ''
+  name.value = ''
   email.value = ''
   password.value = ''
 }

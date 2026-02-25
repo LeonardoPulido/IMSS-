@@ -42,17 +42,28 @@ const selectedRole = ref('')
 const email = ref('')
 const password = ref('')
 
-const handleLogin = () => {
-  if (selectedRole.value && email.value && password.value) {
-    // For now, just log the details. In a real app, handle authentication.
-    console.log(`Logging in as: ${selectedRole.value}, Email: ${email.value}`)
+const config = useRuntimeConfig()
 
-    // Redirect based on role
-    if (selectedRole.value === 'patient') {
+const handleLogin = async () => {
+  if (selectedRole.value && email.value && password.value) {
+    const res = await $fetch(`${config.public.apiBase}/api/auth/login`, {
+      method: 'POST',
+      body: {
+        role: selectedRole.value,
+        email: email.value,
+        password: password.value,
+      },
+    })
+
+    if (process.client) {
+      localStorage.setItem('auth_token', res.token)
+    }
+
+    if (res.user.role === 'patient') {
       navigateTo('/patient')
-    } else if (selectedRole.value === 'doctor') {
+    } else if (res.user.role === 'doctor') {
       navigateTo('/doctors')
-    } else if (selectedRole.value === 'nurse') {
+    } else if (res.user.role === 'nurse') {
       navigateTo('/nursing')
     }
   }

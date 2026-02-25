@@ -54,11 +54,9 @@
 </template>
 
 <script setup>
-const users = ref([
-  { id: 1, name: 'Dr. Juan Pérez', email: 'juan.perez@imss.com', role: 'doctor' },
-  { id: 2, name: 'Enf. María López', email: 'maria.lopez@imss.com', role: 'nurse' },
-  { id: 3, name: 'Paciente Ana García', email: 'ana.garcia@imss.com', role: 'patient' }
-])
+const users = ref([])
+
+const config = useRuntimeConfig()
 
 const isFormVisible = ref(false)
 const isEditing = ref(false)
@@ -67,6 +65,22 @@ const form = ref({
   name: '',
   email: '',
   role: ''
+})
+
+const getAuthHeader = () => {
+  if (!process.client) return {}
+  const token = localStorage.getItem('auth_token')
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
+
+const loadUsers = async () => {
+  users.value = await $fetch(`${config.public.apiBase}/api/users`, {
+    headers: getAuthHeader(),
+  })
+}
+
+onMounted(() => {
+  loadUsers()
 })
 
 const showAddForm = () => {
@@ -83,21 +97,38 @@ const editUser = (user) => {
   isFormVisible.value = true
 }
 
-const saveUser = () => {
+const saveUser = async () => {
   if (isEditing.value) {
-    const index = users.value.findIndex(u => u.id === editingId.value)
-    if (index !== -1) {
-      users.value[index] = { ...form.value, id: editingId.value }
-    }
+    await $fetch(`${config.public.apiBase}/api/users/${editingId.value}`, {
+      method: 'PUT',
+      headers: getAuthHeader(),
+      body: {
+        name: form.value.name,
+        email: form.value.email,
+        role: form.value.role,
+      },
+    })
   } else {
-    const newId = Math.max(...users.value.map(u => u.id)) + 1
-    users.value.push({ ...form.value, id: newId })
+    await $fetch(`${config.public.apiBase}/api/users`, {
+      method: 'POST',
+      headers: getAuthHeader(),
+      body: {
+        name: form.value.name,
+        email: form.value.email,
+        role: form.value.role,
+      },
+    })
   }
   cancelForm()
+  await loadUsers()
 }
 
-const deleteUser = (id) => {
-  users.value = users.value.filter(u => u.id !== id)
+const deleteUser = async (id) => {
+  await $fetch(`${config.public.apiBase}/api/users/${id}`, {
+    method: 'DELETE',
+    headers: getAuthHeader(),
+  })
+  await loadUsers()
 }
 
 const cancelForm = () => {
